@@ -8,7 +8,7 @@ public class CaesarCipher {
                 char c = (char) (( ch - 'A' + key) % 26 + 'A');
                 result.append(c);
             } else if (Character.isLowerCase(ch)) {
-                char c = (char) ((ch- 'a'- key) % 26 + 'a');
+                char c = (char) ((ch- 'a'+ key) % 26 + 'a');
                 result.append(c);
             } else {
                 result.append(ch);
