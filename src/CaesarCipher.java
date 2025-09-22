@@ -22,16 +22,26 @@ public class CaesarCipher {
 }
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter text: ");
-        String text = scanner.nextLine();
-        System.out.print("Enter key (integer Shift): ");
-        int key = scanner.nextInt();
+        String repeat;
+        do {
+            System.out.print("Enter text: ");
+            String text = scanner.nextLine();
+            System.out.print("Enter key (integer Shift): ");
+            int key = scanner.nextInt();
+            scanner.nextLine();
 
-        String encryptedText = encrypt(text, key);
-        System.out.println("Encrypted Text: " + encryptedText);
-        
-        String decryptedText = decrypt(encryptedText, key);
-        System.out.println("Decrypted Text: " + decryptedText);
+            String encryptedText = encrypt(text, key);
+            System.out.println("Encrypted Text: " + encryptedText);
+
+            String decryptedText = decrypt(encryptedText, key);
+            System.out.println("Decrypted Text: " + decryptedText);
+
+            System.out.print("\nDo you want to enter new text? (y/n): ");
+            repeat = scanner.nextLine();
+
+        } while (repeat.equalsIgnoreCase("y"));
+
+        System.out.println("babye!");
         scanner.close();
     }
 }
